@@ -1,0 +1,15 @@
+services:
+  ggi-sewing-go:
+    build: .
+    container_name: ggi-sewing-go
+    env_file: .env
+    restart: unless-stopped
+    # Health/API local only. Reverse proxy with auth if exposed to dashboard.
+    ports:
+      - "127.0.0.1:8087:8087"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8087/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

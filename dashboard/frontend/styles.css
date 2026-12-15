@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 14px Arial, sans-serif;
+  background: #101820;
+  color: #e6edf3;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 3%;
+  border-bottom: 1px solid #32414d;
+}
+h1 { margin: 0; font-size: 20px; }
+h2 { margin: 18px 0 10px; font-size: 16px; }
+small { color: #9db0be; }
+main { max-width: 1400px; margin: 0 auto; padding: 16px 3%; }
+input, button, select {
+  border: 1px solid #405260;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #20303c;
+  color: #e6edf3;
+}
+button { cursor: pointer; }
+button:hover { background: #2d4658; }
+.tools-inline, .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.metric {
+  background: #1b2833;
+  border: 1px solid #2f4150;
+  border-radius: 12px;
+  padding: 12px;
+}
+.metric strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 8px;
+}
+.lines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.line {
+  background: #1b2833;
+  border: 1px solid #2f4150;
+  border-radius: 12px;
+  padding: 12px;
+}
+.bar {
+  height: 8px;
+  background: #354754;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.bar span { height: 100%; display: block; background: #67c5a4; }
+
+.panel {
+  background: #1b2833;
+  border: 1px solid #2f4150;
+  border-radius: 12px;
+  padding: 12px;
+}
+.machines {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.machine {
+  border: 1px solid #4d5c69;
+  border-radius: 10px;
+  padding: 10px;
+  background: #2f3a44;
+}
+.machine.green { background: #1f3d35; border-color: #4e8a74; }
+.machine.amber { background: #4a412f; border-color: #8f7948; }
+.machine.red { background: #4b3036; border-color: #a65e64; }
+.machine.gray { background: #343d46; border-color: #56626f; }
+.machine strong { font-size: 20px; display: block; margin-top: 6px; }
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #b7e4d3;
+}
+
+@media (max-width: 1000px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lines { grid-template-columns: 1fr; }
+  .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

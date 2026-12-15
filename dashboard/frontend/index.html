@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gistex Sewing Dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>GISTEX / SEWING CONTROL</h1>
+      <small>Live SQL Dashboard (Phase 1)</small>
+    </div>
+    <div class="tools-inline">
+      <label for="dateInput">Tanggal</label>
+      <input id="dateInput" type="date">
+      <button id="btnRefresh">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" id="kpis"></section>
+    <h2>Line performance</h2>
+    <section class="lines" id="lines"></section>
+
+    <h2>Mesin / Operator</h2>
+    <section class="panel">
+      <div class="tools">
+        <label for="lineSelect">Line</label>
+        <select id="lineSelect"></select>
+      </div>
+      <div id="machines" class="machines"></div>
+    </section>
+
+    <h2>Raw JSON (debug)</h2>
+    <section class="panel">
+      <pre id="debug"></pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
